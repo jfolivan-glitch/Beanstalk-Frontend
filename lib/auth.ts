@@ -1,52 +1,24 @@
 
-import { CONFIG } from "./config";
+const ACCESS_TOKEN_KEY = "beanstalk_access_token";
 
-export const getAccessToken = (): string | null => {
+export function setTokens(accessToken: string) {
+  if (typeof window === "undefined") return;
+
+  localStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
+}
+
+export function getAccessToken(): string | null {
   if (typeof window === "undefined") return null;
 
-  const token = localStorage.getItem(
-    CONFIG.STORAGE_KEYS.ACCESS_TOKEN
-  );
+  return localStorage.getItem(ACCESS_TOKEN_KEY);
+}
 
-  if (!token || token === "undefined" || token === "null") {
-    return null;
-  }
-
-  return token;
-};
-
-export const setTokens = (
-  accessToken?: string,
-  refreshToken?: string
-): void => {
-  if (typeof window === "undefined") return;
-
-  if (accessToken && accessToken !== "undefined" && accessToken !== "null") {
-    localStorage.setItem(
-      CONFIG.STORAGE_KEYS.ACCESS_TOKEN,
-      accessToken
-    );
-  } else {
-    localStorage.removeItem(CONFIG.STORAGE_KEYS.ACCESS_TOKEN);
-  }
-
-  if (refreshToken && refreshToken !== "undefined" && refreshToken !== "null") {
-    localStorage.setItem(
-      CONFIG.STORAGE_KEYS.REFRESH_TOKEN,
-      refreshToken
-    );
-  } else {
-    localStorage.removeItem(CONFIG.STORAGE_KEYS.REFRESH_TOKEN);
-  }
-};
-
-export const clearTokens = (): void => {
-  if (typeof window === "undefined") return;
-
-  localStorage.removeItem(CONFIG.STORAGE_KEYS.ACCESS_TOKEN);
-  localStorage.removeItem(CONFIG.STORAGE_KEYS.REFRESH_TOKEN);
-};
-
-export const isAuthenticated = (): boolean => {
+export function isAuthenticated(): boolean {
   return !!getAccessToken();
-};
+}
+
+export function clearTokens() {
+  if (typeof window === "undefined") return;
+
+  localStorage.removeItem(ACCESS_TOKEN_KEY);
+}
