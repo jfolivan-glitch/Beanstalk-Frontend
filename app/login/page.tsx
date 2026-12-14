@@ -72,7 +72,7 @@ export default function LoginPage() {
     <main
       className="relative isolate min-h-screen w-full bg-cover bg-center bg-no-repeat"
       style={{
-        backgroundImage: "url('/warmbg.png')",
+        backgroundImage: "url('/yeah.png')",
         backgroundAttachment: "fixed",
       }}
     >
@@ -81,7 +81,7 @@ export default function LoginPage() {
         <div
           className="absolute -inset-2 bg-cover bg-center"
           style={{
-            backgroundImage: "url('/warmbg.png')",
+            backgroundImage: "url('/yeah.png')",
             filter: "blur(4px)",
           }}
         />
@@ -90,18 +90,18 @@ export default function LoginPage() {
 
       {/* Login Form */}
       <section className="flex min-h-screen items-center justify-center px-5 pb-10 pt-28">
-        <Card className="w-full max-w-md rounded-3xl border border-[#C58A52]/60 bg-[#F8EBDD]/95 text-[#3B2A1E] shadow-[0_0_35px_rgba(121,78,43,0.22)] backdrop-blur-xl">
+        <Card className="w-full max-w-md rounded-3xl border border-[#E879C5]/50 bg-white/40 text-white shadow-[0_0_35px_rgba(232,121,197,0.20)] backdrop-blur-xl">
 
           <CardHeader className="space-y-3 p-8 pb-5 sm:p-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#8A5A35]">
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#FFD0EC]">
               Welcome Back
             </p>
 
-            <CardTitle className="text-4xl font-bold text-[#3B2A1E]">
+            <CardTitle className="text-4xl font-bold text-white">
               Login
             </CardTitle>
 
-            <CardDescription className="text-[#6B5140]/90">
+            <CardDescription className="text-white/80">
               Please enter your account details to continue.
             </CardDescription>
           </CardHeader>
@@ -116,7 +116,7 @@ export default function LoginPage() {
               )}
 
               <div className="space-y-2">
-                <Label htmlFor="username" className="text-[#3B2A1E]">
+                <Label htmlFor="username" className="text-white">
                   Username
                 </Label>
 
@@ -128,12 +128,12 @@ export default function LoginPage() {
                   onChange={(e) => setUsername(e.target.value)}
                   required
                   autoComplete="username"
-                  className="h-12 rounded-xl border-[#C9A77F]/70 bg-[#FFF9F0]/90 text-[#3B2A1E] placeholder:text-[#8A7562] focus-visible:ring-[#A66B3F]"
+                  className="h-12 rounded-xl border-white/40 bg-white/30 text-white placeholder:text-white/60 focus-visible:ring-[#E879C5]"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-[#3B2A1E]">
+                <Label htmlFor="password" className="text-white">
                   Password
                 </Label>
 
@@ -145,14 +145,14 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   autoComplete="current-password"
-                  className="h-12 rounded-xl border-[#C9A77F]/70 bg-[#FFF9F0]/90 text-[#3B2A1E] placeholder:text-[#8A7562] focus-visible:ring-[#A66B3F]"
+                  className="h-12 rounded-xl border-white/40 bg-white/30 text-white placeholder:text-white/60 focus-visible:ring-[#E879C5]"
                 />
               </div>
 
               <Button
                 type="submit"
                 disabled={loading}
-                className="h-12 w-full rounded-xl bg-[#A96F43] text-base font-semibold text-white shadow-lg transition hover:bg-[#89532F]"
+                className="h-12 w-full rounded-xl bg-[#E879C5] text-base font-semibold text-white shadow-lg transition hover:bg-[#D44FA9]"
               >
                 {loading ? "Logging In..." : "Login"}
               </Button>
@@ -160,17 +160,17 @@ export default function LoginPage() {
             </CardContent>
 
             <CardFooter className="flex flex-col gap-5 px-8 pb-9 pt-6 sm:px-10">
-              <p className="text-center text-sm text-[#5B4636]/90">
+              <p className="text-center text-sm text-white/90">
                 Don't have an account?{" "}
                 <Link
                   href={CONFIG.ROUTES.REGISTER}
-                  className="font-bold text-[#8A5A35] underline underline-offset-4 hover:text-[#3B2A1E]"
+                  className="font-bold text-[#FFD0EC] underline underline-offset-4 hover:text-white"
                 >
                   Register
                 </Link>
               </p>
 
-              <p className="text-center text-xs text-[#806B58]/80">
+              <p className="text-center text-xs text-white/60">
                 © {new Date().getFullYear()} Julianne Francine Olivan
               </p>
             </CardFooter>
